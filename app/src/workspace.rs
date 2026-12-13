@@ -1776,13 +1776,13 @@ impl State {
             }),
             (None, None) => None,
         };
-        // A pane action from a shortcut acts on the pane focused once every
+        // Splits, new tabs and other pane actions use the focus after each
         // earlier move has landed (two quick shortcuts in a row, or a click
         // then a shortcut), so ask Rex rather than trust the last view.
         // Directional moves are relative to Rex's own focus already.
         if !args["window_id"].is_string()
             && !args["block_id"].is_string()
-            && ((name.starts_with("pane.") && !name.starts_with("pane.focus")) || name == "client.close")
+            && ((name.starts_with("pane.") && !name.starts_with("pane.focus")) || matches!(name, "client.close" | "client.tab.new"))
         {
             self.fresh_view(&s).await;
         }
